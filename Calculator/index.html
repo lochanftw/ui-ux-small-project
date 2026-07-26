@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brutal Calc // Pastel Brutalism Calculator</title>
+  <meta name="description" content="A bold, tactile, and highly functional browser-based calculator designed using the Pastel Brutalism aesthetic. Features rich interactions, keyboard support, audio feedback, and local calculation history.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header class="pb-header">
+      <div class="pb-header__title-area">
+        <h1 class="pb-header__title">Calculator //</h1>
+        <p class="pb-header__subtitle">Tactile Retro Arithmetic System</p>
+      </div>
+      <div class="pb-header__status pb-mono pb-label">
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <div class="column-left">
+        <section class="pb-card pb-card--accent" aria-label="Calculator Interface">
+          <div class="pb-card__tag">Calculator</div>
+          
+          <div class="pb-screen" id="calc-screen">
+            <div class="pb-screen__expr" id="calc-expr" aria-live="polite"></div>
+            <div class="pb-screen__display" id="calc-display" aria-live="polite">0</div>
+          </div>
+
+          <div class="pb-keypad" role="grid" aria-label="Keypad">
+            <button class="pb-btn pb-key pb-key--clear" id="btn-clear" data-key="Clear" aria-label="Clear all">C</button>
+            <button class="pb-btn pb-key pb-key--delete" id="btn-delete" data-key="Backspace" aria-label="Delete last character">DEL</button>
+            <button class="pb-btn pb-key pb-key--bracket" id="btn-open-bracket" data-key="(" aria-label="Open parenthesis">(</button>
+            <button class="pb-btn pb-key pb-key--bracket" id="btn-close-bracket" data-key=")" aria-label="Close parenthesis">)</button>
+
+            <button class="pb-btn pb-key pb-key--num" id="btn-7" data-key="7" aria-label="Seven">7</button>
+            <button class="pb-btn pb-key pb-key--num" id="btn-8" data-key="8" aria-label="Eight">8</button>
+            <button class="pb-btn pb-key pb-key--num" id="btn-9" data-key="9" aria-label="Nine">9</button>
+            <button class="pb-btn pb-key pb-key--operator" id="btn-divide" data-key="/" aria-label="Divide">÷</button>
+
+            <button class="pb-btn pb-key pb-key--num" id="btn-4" data-key="4" aria-label="Four">4</button>
+            <button class="pb-btn pb-key pb-key--num" id="btn-5" data-key="5" aria-label="Five">5</button>
+            <button class="pb-btn pb-key pb-key--num" id="btn-6" data-key="6" aria-label="Six">6</button>
+            <button class="pb-btn pb-key pb-key--operator" id="btn-multiply" data-key="*" aria-label="Multiply">×</button>
+
+            <button class="pb-btn pb-key pb-key--num" id="btn-1" data-key="1" aria-label="One">1</button>
+            <button class="pb-btn pb-key pb-key--num" id="btn-2" data-key="2" aria-label="Two">2</button>
+            <button class="pb-btn pb-key pb-key--num" id="btn-3" data-key="3" aria-label="Three">3</button>
+            <button class="pb-btn pb-key pb-key--operator" id="btn-subtract" data-key="-" aria-label="Subtract">−</button>
+
+            <button class="pb-btn pb-key pb-key--num" id="btn-0" data-key="0" aria-label="Zero">0</button>
+            <button class="pb-btn pb-key pb-key--num" id="btn-dot" data-key="." aria-label="Decimal point">.</button>
+            <button class="pb-btn pb-key pb-key--equals" id="btn-equals" data-key="=" aria-label="Calculate equals">=</button>
+            <button class="pb-btn pb-key pb-key--operator" id="btn-add" data-key="+" aria-label="Add">+</button>
+          </div>
+        </section>
+
+        <section class="pb-card" aria-label="Settings Panel">
+          <div class="pb-card__tag">Settings</div>
+          <div class="controls-panel">
+            <div class="panel-row">
+              <span class="pb-label">Visual Palette</span>
+              <div class="theme-picker" id="theme-picker" role="radiogroup" aria-label="Select Palette Theme">
+                <button class="theme-swatch theme-swatch--default is-active" data-theme-name="default" role="radio" aria-checked="true" aria-label="Lavender Dream Theme"></button>
+                <button class="theme-swatch theme-swatch--pink" data-theme-name="pink" role="radio" aria-checked="false" aria-label="Strawberry Pink Theme"></button>
+                <button class="theme-swatch theme-swatch--mint" data-theme-name="mint" role="radio" aria-checked="false" aria-label="Mint Cream Theme"></button>
+                <button class="theme-swatch theme-swatch--blue" data-theme-name="blue" role="radio" aria-checked="false" aria-label="Powder Blue Theme"></button>
+                <button class="theme-swatch theme-swatch--buttercream" data-theme-name="buttercream" role="radio" aria-checked="false" aria-label="Warm Buttercream Theme"></button>
+                <button class="theme-swatch theme-swatch--dark-brutalist" data-theme-name="dark-brutalist" role="radio" aria-checked="false" aria-label="Brutalist Dark Theme"></button>
+              </div>
+            </div>
+
+            <div class="panel-row">
+              <span class="pb-label">Mechanical Sound Feedback</span>
+              <label class="pb-switch" for="sound-toggle" aria-label="Toggle clicking sounds">
+                <input class="pb-switch__input" type="checkbox" id="sound-toggle" checked>
+                <span class="pb-switch__slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="column-right">
+        <section class="pb-card" aria-label="Calculation History">
+          <div class="pb-card__tag">Calculation History</div>
+          <div class="pb-card__header">
+            <span class="pb-label">Recent Equations</span>
+            <button class="pb-btn pb-btn--small pb-btn--dark" id="btn-clear-history" aria-label="Clear calculation history">Clear Log</button>
+          </div>
+          
+          <div class="history-list" id="history-list" role="log" aria-label="Calculations list">
+            <div class="history-empty">No logged calculations</div>
+          </div>
+        </section>
+
+        <section class="pb-card" aria-label="Keyboard Shortcuts">
+          <div class="pb-card__tag">Shortcuts</div>
+          <div class="pb-card__header">
+            <span class="pb-label">Keyboard Mapping</span>
+          </div>
+          <div class="shortcuts-grid pb-mono">
+            <div class="shortcut-pair">
+              <span class="shortcut-kdb">0-9</span>
+              <span>Numbers</span>
+            </div>
+            <div class="shortcut-pair">
+              <span class="shortcut-kdb">.</span>
+              <span>Decimal</span>
+            </div>
+            <div class="shortcut-pair">
+              <span class="shortcut-kdb">+-*/</span>
+              <span>Operators</span>
+            </div>
+            <div class="shortcut-pair">
+              <span class="shortcut-kdb">Enter / =</span>
+              <span>Evaluate</span>
+            </div>
+            <div class="shortcut-pair">
+              <span class="shortcut-kdb">Esc / C</span>
+              <span>Clear Screen</span>
+            </div>
+            <div class="shortcut-pair">
+              <span class="shortcut-kdb">Back / Del</span>
+              <span>Delete Last</span>
+            </div>
+            <div class="shortcut-pair">
+              <span class="shortcut-kdb">( / )</span>
+              <span>Parentheses</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="pb-footer">
+      <p class="pb-footer__text">
+        Calculator<span class="pb-footer__heart" aria-hidden="true">♥</span> Clickable reality.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

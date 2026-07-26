@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Best Practices -->
+  <title>Ukiyo-e Temperature Converter — 浮世絵温度変換</title>
+  <meta name="description" content="A premium, interactive woodblock-print styled temperature converter for Celsius, Fahrenheit, and Kelvin with real-time validation and Ukiyo-e styling.">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section with Brand Hanko Seal -->
+  <header>
+    <div class="header-container">
+      <div class="header-title-group">
+        <span class="header-subtitle">Pictures of the Floating World</span>
+        <h1 class="header-title">
+          Temperature Converter <span class="header-japanese">温度変換</span>
+        </h1>
+      </div>
+      <!-- Red Seal Stamp (Hanko) containing '温' (Warmth/Temperature) -->
+      <div class="ukiyo-hanko" id="brand-hanko" aria-label="Traditional brand seal">温</div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main>
+    <div class="ukiyo-container">
+      
+      <!-- Calculation & Input Controls -->
+      <section class="converter-panel">
+        <div class="ukiyo-card">
+          <div class="ukiyo-card__title-bar">
+            <h2 class="ukiyo-card__title">Conversion Board</h2>
+            <span class="ukiyo-label">計量器</span>
+          </div>
+
+          <form id="converter-form" onsubmit="return false;">
+            <!-- Temperature Input Value Field -->
+            <div class="form-group">
+              <label for="temp-input" class="ukiyo-label">Temperature Value</label>
+              <div class="input-container">
+                <input 
+                  type="text" 
+                  id="temp-input" 
+                  class="ukiyo-input" 
+                  placeholder="Enter a number (e.g. 25)"
+                  autocomplete="off"
+                  aria-required="true"
+                >
+              </div>
+            </div>
+
+            <!-- Input Unit Selection Selector -->
+            <div class="form-group">
+              <label for="temp-unit" class="ukiyo-label">From Source Unit</label>
+              <div class="select-wrapper">
+                <select id="temp-unit" class="ukiyo-select" aria-label="Select source temperature unit">
+                  <option value="C" selected>Celsius (°C) — 摂氏</option>
+                  <option value="F">Fahrenheit (°F) — 華氏</option>
+                  <option value="K">Kelvin (K) — 絶対温度</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Validation/Message Callouts Container -->
+            <div class="message-container" id="message-container">
+              <!-- Error elements will be appended here dynamically by JS -->
+            </div>
+
+            <!-- Conversion Action Button -->
+            <button type="button" id="convert-btn" class="ukiyo-btn">
+              <span>Convert / 変換</span> ➔
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Hokusai-inspired Wave Section Divider -->
+      <div class="ukiyo-wave-divider" aria-hidden="true"></div>
+
+      <!-- Results Display Section -->
+      <section class="results-section">
+        <div class="results-header">
+          <h2>Calculated Results <span class="header-japanese">結果一覧</span></h2>
+          <span class="ukiyo-label">同時変換</span>
+        </div>
+
+        <div class="results-grid">
+          <!-- Celsius Result Card -->
+          <div class="result-card" id="card-celsius">
+            <div class="result-card__label-group">
+              <div>
+                <span class="ukiyo-label">Celsius</span>
+                <p style="font-size: 0.95rem; color: var(--text-secondary);">Centigrade</p>
+              </div>
+              <span class="result-card__unit-jp">摂氏温</span>
+            </div>
+            <div class="result-card__value" id="val-celsius">-- °C</div>
+          </div>
+
+          <!-- Fahrenheit Result Card -->
+          <div class="result-card" id="card-fahrenheit">
+            <div class="result-card__label-group">
+              <div>
+                <span class="ukiyo-label">Fahrenheit</span>
+                <p style="font-size: 0.95rem; color: var(--text-secondary);">Imperial</p>
+              </div>
+              <span class="result-card__unit-jp">華氏温</span>
+            </div>
+            <div class="result-card__value" id="val-fahrenheit">-- °F</div>
+          </div>
+
+          <!-- Kelvin Result Card -->
+          <div class="result-card" id="card-kelvin">
+            <div class="result-card__label-group">
+              <div>
+                <span class="ukiyo-label">Kelvin</span>
+                <p style="font-size: 0.95rem; color: var(--text-secondary);">Thermodynamic</p>
+              </div>
+              <span class="result-card__unit-jp">絶対零</span>
+            </div>
+            <div class="result-card__value" id="val-kelvin">-- K</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <div class="ukiyo-hanko" style="width: 32px; height: 32px; font-size: 0.9rem;">浮</div>
+        <span class="footer-logo-text">Ukiyo-e Temperature converter</span>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 Ukiyo-e Projects. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Logic Script -->
+  <script src="script.js"></script>
+</body>
+</html>

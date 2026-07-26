@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live Laugh Plan - A warm, rustic-neutral domestic styled task manager for structuring your days with peace, joy, and productivity.">
+  <title>Live Laugh Plan — Manage Your Daily Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>To-Do Checker</h1>
+      <p class="subtitle">Cherish Every Hour</p>
+      
+      <div class="flourish-divider">
+        <svg viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 10 Q 25 15 50 10 T 90 10 M 50 10 Q 50 2 48 5 T 50 10 M 50 10 Q 50 18 52 15 T 50 10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <path d="M 50 10 C 47 7, 43 7, 43 10 C 43 13, 47 13, 50 10" fill="currentColor"/>
+          <path d="M 50 10 C 53 7, 57 7, 57 10 C 57 13, 53 13, 50 10" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <p class="header-sentiment">"Make Sure to Complete it on Time"</p>
+    </header>
+
+    <section class="input-section">
+      <form id="task-form" class="ceramic-form">
+        <div class="task-input-wrapper">
+          <input type="text" id="task-input" class="task-input" placeholder="What is your heart planning next?" required autocomplete="off" maxlength="120">
+        </div>
+        <button type="submit" class="add-button" id="add-task-btn">Add Task</button>
+      </form>
+    </section>
+
+    <main class="lists-grid">
+      <section class="list-column" id="pending-column">
+        <div class="column-header">
+          <h2>Pending Tasks</h2>
+          <span id="pending-count" class="task-count">0 pending</span>
+        </div>
+        <ul id="pending-tasks" class="tasks-container">
+        </ul>
+      </section>
+
+      <section class="list-column" id="completed-column">
+        <div class="column-header">
+          <h2>Completed Tasks</h2>
+          <span id="completed-count" class="task-count">0 completed</span>
+        </div>
+        <ul id="completed-tasks" class="tasks-container">
+        </ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p class="app-footer-text">Its Your To-Do List yoo <span class="app-footer-heart">&hearts;</span> &copy; 2026</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
